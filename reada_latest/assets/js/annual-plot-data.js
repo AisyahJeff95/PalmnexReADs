@@ -2624,7 +2624,29 @@
 
   // ================= Category Tab Switcher =================
 
-  function setCategoryTab(category) {
+  function syncSidebarNavActive(category) {
+    const navAnnual = document.getElementById('nav-annual-plot');
+    const navLeaf = document.getElementById('nav-leaf-analysis');
+    const navSoil = document.getElementById('nav-soil-analysis');
+    if (!navAnnual && !navLeaf && !navSoil) return;
+
+    [navAnnual, navLeaf, navSoil].forEach(item => {
+      if (!item) return;
+      item.classList.remove('active');
+      item.removeAttribute('aria-current');
+    });
+
+    let target = navAnnual;
+    if (category === 'leaf' && navLeaf) target = navLeaf;
+    else if (category === 'soil' && navSoil) target = navSoil;
+
+    if (target) {
+      target.classList.add('active');
+      target.setAttribute('aria-current', 'page');
+    }
+  }
+
+  function setCategoryTab(category, syncChart) {
     if (!categoryConfig[category]) return;
     activeCategory = category;
 
@@ -2635,6 +2657,28 @@
         btn.classList.remove('active');
       }
     });
+
+    if (syncChart) {
+      chartActiveMetric = category;
+      if (el.chartPillBtns) {
+        el.chartPillBtns.forEach(b => {
+          b.classList.toggle('active', b.dataset.chartMetric === category);
+        });
+      }
+    }
+
+    syncSidebarNavActive(category);
+
+    // Keep URL query parameter clean and in sync
+    if (window.history && typeof window.history.replaceState === 'function') {
+      const url = new URL(window.location.href);
+      if (category === 'leaf' || category === 'soil') {
+        url.searchParams.set('cat', category);
+      } else {
+        url.searchParams.delete('cat');
+      }
+      window.history.replaceState({}, '', url.toString());
+    }
 
     renderAll();
   }
@@ -2665,9 +2709,32 @@
     el.categoryTabBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         const cat = btn.getAttribute('data-cat');
-        setCategoryTab(cat);
+        setCategoryTab(cat, true);
       });
     });
+
+    // Sidebar in-page quick navigation for Annual Plot Data / Leaf Analysis / Soil Analysis
+    const navAnnual = document.getElementById('nav-annual-plot');
+    const navLeaf = document.getElementById('nav-leaf-analysis');
+    const navSoil = document.getElementById('nav-soil-analysis');
+    if (navAnnual) {
+      navAnnual.addEventListener('click', (e) => {
+        e.preventDefault();
+        setCategoryTab('ffb', true);
+      });
+    }
+    if (navLeaf) {
+      navLeaf.addEventListener('click', (e) => {
+        e.preventDefault();
+        setCategoryTab('leaf', true);
+      });
+    }
+    if (navSoil) {
+      navSoil.addEventListener('click', (e) => {
+        e.preventDefault();
+        setCategoryTab('soil', true);
+      });
+    }
 
     // Chart metric tab buttons
     if (el.chartPillBtns) {
@@ -2892,7 +2959,15 @@
       }
     }
     populateTrialDropdown();
-    renderAll();
+
+    // Respect ?cat=leaf | soil | veg | ffb query parameter from sidebar navigation
+    const urlCat = new URLSearchParams(window.location.search).get('cat');
+    if (urlCat && categoryConfig[urlCat]) {
+      setCategoryTab(urlCat, true);
+    } else {
+      syncSidebarNavActive(activeCategory);
+      renderAll();
+    }
     bindEvents();
   }
 
