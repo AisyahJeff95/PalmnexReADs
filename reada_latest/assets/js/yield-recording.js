@@ -63,6 +63,8 @@
 
   const modals = {
     selection: document.getElementById('modal-yield-selection'),
+    rapidEntry: document.getElementById('modal-yield-rapid-entry'),
+    editMatrix: document.getElementById('modal-yield-edit-matrix'),
     calc: document.getElementById('modal-yield-calc'),
     missing: document.getElementById('modal-palm-missing'),
     print: document.getElementById('modal-yield-print'),
@@ -786,9 +788,9 @@
     if (elNob) elNob.textContent = nob;
   }
 
-  function saveRapidEntryData() {
+  function saveRapidEntryData(closeAfter = true) {
     const t = getCurrentTrial();
-    if (!t) return;
+    if (!t) return false;
     const opts = getEntryOptions();
     const months = getPeriodMonths(activePeriodStart);
     const bucket = getActivePeriodBucket(t);
@@ -850,14 +852,27 @@
 
     if (savedCount === 0) {
       showToast('No harvest values entered yet — enter Bunch Wt or Bunch No first.');
-      return;
+      return false;
     }
 
     persistTrialYieldStore(t);
     resetRapidEntryBuffer();
     editMatrixDraft = null;
     renderAll();
+    if (closeAfter) {
+      closeModal(modals.rapidEntry);
+    } else {
+      // Advance round 1 -> 2 for continuous entry
+      const rndSel = document.getElementById('yr-fixed-round');
+      if (rndSel) rndSel.value = String(Math.min(3, (Number(rndSel.value) || 1) + 1));
+      renderRapidEntryGrid();
+      setTimeout(() => {
+        const firstInp = document.querySelector('#tbody-rapid-entry input.yr-grid-input:not([readonly])');
+        if (firstInp) firstInp.focus();
+      }, 40);
+    }
     showToast(`Saved ${savedCount} yield entry record(s) to ${t.code} (${getPeriodDisplay()})`);
+    return true;
   }
 
   // =========================================================================
@@ -1054,7 +1069,7 @@
     }
   }
 
-  function saveEditMatrixMonth() {
+  function saveEditMatrixMonth(closeAfter = false) {
     const t = getCurrentTrial();
     if (!t || !editMatrixDraft) return;
     const months = getPeriodMonths(activePeriodStart);
@@ -1107,6 +1122,9 @@
     persistTrialYieldStore(t);
     editMatrixDraft = buildEditMatrixDraftForMonth(activeEditMonthSlot);
     renderAll();
+    if (closeAfter) {
+      closeModal(modals.editMatrix);
+    }
     showToast(`Saved Month ${mObj.label} (${mObj.titleMon} ${mObj.yr}) for Trial ${t.code}`);
   }
 
@@ -1509,17 +1527,33 @@
     modalSelectedCode = currentCode;
 
     const title = document.getElementById('yield-selection-title');
+    const step2Pill = document.getElementById('step1-next-pill-label');
     const btnLbl = document.getElementById('btn-confirm-yield-selection-label');
     if (title) {
-      title.textContent = mode === 'entry'
-        ? 'Yield Recording Data Entry — Select Trial & Year'
-        : 'Edit Recorded Yield Data — Select Trial & Year';
+      if (mode === 'entry') title.textContent = 'New Round Harvesting Data Entry — Step 1: Choose Trial & Period';
+      else if (mode === 'edit') title.textContent = 'Edit Recorded Yield Data — Step 1: Choose Trial & Period';
+      else title.textContent = 'Change Active Trial & Recording Period';
+    }
+    if (step2Pill) {
+      step2Pill.textContent = mode === 'entry' ? 'Enter Yield Data' : (mode === 'edit' ? 'Edit Monthly Rounds' : 'View Output');
     }
     if (btnLbl) {
-      btnLbl.textContent = mode === 'entry' ? 'Start Data Entry' : 'Continue With Selection';
+      btnLbl.textContent = mode === 'entry'
+        ? 'Next: Start Data Entry →'
+        : (mode === 'edit' ? 'Next: Open Yield Editor →' : 'Apply Trial & Period');
     }
 
     const renderTrialAndYears = () => {
+      const selTrial = getTrialByCode(modalSelectedCode);
+      const pill = document.getElementById('sel-chosen-trial-pill');
+      if (pill && selTrial) {
+        pill.textContent = `Selected: ${selTrial.code} (${selTrial.estate || 'MPOB'})`;
+      }
+      const phaInp = document.getElementById('sel-density-pha');
+      if (phaInp && selTrial) {
+        phaInp.value = getTrialDensity(selTrial);
+      }
+
       const tBody = document.getElementById('selection-trials-tbody');
       if (tBody) {
         tBody.innerHTML = trials.map(tr => {
@@ -1540,7 +1574,6 @@
         });
       }
 
-      const selTrial = getTrialByCode(modalSelectedCode);
       const periods = getSelectablePeriodsForTrial(selTrial);
       const yBody = document.getElementById('selection-years-tbody');
       if (yBody) {
@@ -1578,6 +1611,48 @@
 
     renderTrialAndYears();
     openModal(modals.selection);
+  }
+
+  function openRapidEntryPopout() {
+    const t = getCurrentTrial();
+    activeWorkspaceMode = 'entry';
+    populateFixedMonthDropdown();
+    resetRapidEntryBuffer();
+
+    const summary = `${t?.code || currentCode} · ${getPeriodDisplay()}`;
+    const badge = document.getElementById('entry-modal-trial-badge');
+    const step1Lbl = document.getElementById('entry-step1-summary');
+    if (badge) badge.textContent = summary;
+    if (step1Lbl) step1Lbl.textContent = `1. ${summary}`;
+
+    renderRapidEntryGrid();
+    openModal(modals.rapidEntry);
+
+    setTimeout(() => {
+      const firstInput = document.querySelector('#tbody-rapid-entry input.yr-grid-input:not([readonly])');
+      if (firstInput) firstInput.focus();
+    }, 80);
+  }
+
+  function openEditMatrixPopout() {
+    const t = getCurrentTrial();
+    activeWorkspaceMode = 'edit';
+    activeEditPlotFilter = 'all';
+    editMatrixDraft = buildEditMatrixDraftForMonth(activeEditMonthSlot);
+
+    const summary = `${t?.code || currentCode} · ${getPeriodDisplay()}`;
+    const badge = document.getElementById('edit-modal-trial-badge');
+    const step1Lbl = document.getElementById('edit-step1-summary');
+    if (badge) badge.textContent = summary;
+    if (step1Lbl) step1Lbl.textContent = `1. ${summary}`;
+
+    renderEditMatrixView();
+    openModal(modals.editMatrix);
+
+    setTimeout(() => {
+      const firstInput = document.querySelector('#tbody-edit-matrix input.yr-grid-input:not([readonly])');
+      if (firstInput) firstInput.focus();
+    }, 80);
   }
 
   function openExportDialog() {
@@ -1883,9 +1958,10 @@
 
   function renderAll() {
     refreshHeaderAndControls();
-    if (activeWorkspaceMode === 'entry') {
+    if (modals.rapidEntry && modals.rapidEntry.classList.contains('open')) {
       renderRapidEntryGrid();
-    } else {
+    }
+    if (modals.editMatrix && modals.editMatrix.classList.contains('open')) {
       renderEditMatrixView();
     }
     renderOutputAndAnalytics();
@@ -1977,10 +2053,12 @@
     document.getElementById('sel-period-start-mn')?.addEventListener('change', syncModalEnd);
     document.getElementById('sel-period-start-yr')?.addEventListener('change', syncModalEnd);
 
-    // Procedure buttons
+    // Procedure buttons & Quick Pop-Out launchers
     document.getElementById('btn-new-round-entry')?.addEventListener('click', () => openSelectionDialog('entry'));
     document.getElementById('btn-edit-yield-data')?.addEventListener('click', () => openSelectionDialog('edit'));
-    document.getElementById('btn-switch-period-dialog')?.addEventListener('click', () => openSelectionDialog(activeWorkspaceMode));
+    document.getElementById('btn-quick-open-entry-popout')?.addEventListener('click', () => openSelectionDialog('entry'));
+    document.getElementById('btn-quick-open-edit-popout')?.addEventListener('click', () => openSelectionDialog('edit'));
+    document.getElementById('btn-switch-period-dialog')?.addEventListener('click', () => openSelectionDialog('view'));
     document.getElementById('btn-palm-missing')?.addEventListener('click', openMissingPalmsModal);
     document.getElementById('btn-calc-annual-yield')?.addEventListener('click', openCalcModal);
     document.getElementById('btn-print-yield-report')?.addEventListener('click', openPrintModal);
@@ -2000,7 +2078,7 @@
       openModal(modals.delete);
     });
 
-    // Confirm Selection Dialog -> switch to Entry or Edit workspace and focus first cell!
+    // Step 1 Confirm -> Close Step 1 & Pop Out Step 2 (Entry or Edit Matrix)!
     document.getElementById('btn-confirm-yield-selection')?.addEventListener('click', () => {
       currentCode = modalSelectedCode;
       localStorage.setItem('reada_active_trial', currentCode);
@@ -2012,39 +2090,47 @@
         mn: Math.max(1, Math.min(12, Number(document.getElementById('sel-period-end-mn').value) || 3)),
         yr: Number(document.getElementById('sel-period-end-yr').value) || 2024
       };
+      const t = getCurrentTrial();
+      const phaVal = Number(document.getElementById('sel-density-pha')?.value);
+      if (t && phaVal > 0) {
+        t._yieldPha = phaVal;
+        persistTrialYieldStore(t);
+      }
+
       editMatrixDraft = null;
       activeEditMonthSlot = 1;
       activeEditPlotFilter = 'all';
       resetRapidEntryBuffer();
       closeModal(modals.selection);
-      setWorkspaceMode(selectionMode);
       renderAll();
 
-      const section = document.getElementById('yr-data-entry-section');
-      if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      setTimeout(() => {
-        const tbodyId = selectionMode === 'entry' ? 'tbody-rapid-entry' : 'tbody-edit-matrix';
-        const firstInput = document.querySelector(`#${tbodyId} input.yr-grid-input:not([readonly])`);
-        if (firstInput) firstInput.focus();
-      }, 220);
+      if (selectionMode === 'entry') {
+        openRapidEntryPopout();
+      } else if (selectionMode === 'edit') {
+        openEditMatrixPopout();
+      } else {
+        showToast(`Switched view to ${currentCode} (${getPeriodDisplay()})`);
+      }
     });
 
-    // Workspace mode tabs
-    document.querySelectorAll('[data-yr-mode]').forEach(btn => {
-      btn.addEventListener('click', () => setWorkspaceMode(btn.getAttribute('data-yr-mode')));
+    // Step 2A (Rapid Entry Pop-Out) navigation & controls
+    const goBackFromEntry = () => {
+      closeModal(modals.rapidEntry);
+      openSelectionDialog('entry');
+    };
+    document.getElementById('btn-entry-back-step1')?.addEventListener('click', goBackFromEntry);
+    document.getElementById('btn-entry-footer-back')?.addEventListener('click', goBackFromEntry);
+    document.getElementById('btn-switch-to-edit-popout')?.addEventListener('click', () => {
+      closeModal(modals.rapidEntry);
+      openEditMatrixPopout();
     });
 
-    // Start Yield Recording Data Entry button -> focuses first cell immediately
     document.getElementById('btn-start-rapid-entry')?.addEventListener('click', () => {
-      setWorkspaceMode('entry');
-      setTimeout(() => {
-        const firstInp = document.querySelector('#tbody-rapid-entry input.yr-grid-input:not([readonly])');
-        if (firstInp) firstInp.focus();
-      }, 40);
+      const firstInp = document.querySelector('#tbody-rapid-entry input.yr-grid-input:not([readonly])');
+      if (firstInp) firstInp.focus();
       showToast('Keyboard entry active — type values and press Enter to advance!');
     });
 
-    // Tab 1 options & controls
     document.querySelectorAll('input[name="yr-month-mode"], input[name="yr-round-mode"]').forEach(r => {
       r.addEventListener('change', () => renderRapidEntryGrid());
     });
@@ -2056,17 +2142,30 @@
       if (rapidEntryRows.length === 0) resetRapidEntryBuffer();
       renderRapidEntryGrid();
     });
-    document.getElementById('btn-entry-save-yes')?.addEventListener('click', saveRapidEntryData);
+    document.getElementById('btn-entry-save-yes')?.addEventListener('click', () => saveRapidEntryData(true));
+    document.getElementById('btn-entry-save-keep')?.addEventListener('click', () => saveRapidEntryData(false));
     document.getElementById('btn-entry-save-no')?.addEventListener('click', () => {
       resetRapidEntryBuffer();
-      renderRapidEntryGrid();
+      closeModal(modals.rapidEntry);
       showToast('Unsaved rapid entry rows discarded');
     });
 
-    // Tab 2 controls
+    // Step 2B (Edit Matrix Pop-Out) navigation & controls
+    const goBackFromEdit = () => {
+      closeModal(modals.editMatrix);
+      openSelectionDialog('edit');
+    };
+    document.getElementById('btn-edit-back-step1')?.addEventListener('click', goBackFromEdit);
+    document.getElementById('btn-edit-footer-back')?.addEventListener('click', goBackFromEdit);
+    document.getElementById('btn-switch-to-entry-popout')?.addEventListener('click', () => {
+      closeModal(modals.editMatrix);
+      openRapidEntryPopout();
+    });
+
     document.getElementById('chk-enable-edit-plot-palm')?.addEventListener('change', renderEditMatrixView);
     document.getElementById('btn-edit-add-palm')?.addEventListener('click', () => handleAddEditMatrixPalmRow(true));
-    document.getElementById('btn-edit-save-yes')?.addEventListener('click', saveEditMatrixMonth);
+    document.getElementById('btn-edit-save-yes')?.addEventListener('click', () => saveEditMatrixMonth(false));
+    document.getElementById('btn-edit-save-close')?.addEventListener('click', () => saveEditMatrixMonth(true));
     document.getElementById('btn-edit-save-no')?.addEventListener('click', () => {
       editMatrixDraft = buildEditMatrixDraftForMonth(activeEditMonthSlot);
       renderEditMatrixView();

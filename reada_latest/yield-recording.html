@@ -191,9 +191,99 @@
       color: var(--text);
       text-align: right;
       transition: all 0.12s ease;
+      -moz-appearance: textfield;
+    }
+    .yr-grid-input::-webkit-outer-spin-button,
+    .yr-grid-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
     }
     .yr-grid-input.center {
       text-align: center;
+    }
+
+    /* Guided Step-by-Step Modal Stepper */
+    .yr-stepper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background-color: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .yr-step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+    }
+    .yr-step-pill .yr-step-num {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background-color: #e2e8f0;
+      color: #475569;
+    }
+    .yr-step-pill.active {
+      background-color: var(--brand-green-bg);
+      border-color: var(--brand-green-border);
+      color: var(--brand-green);
+    }
+    .yr-step-pill.active .yr-step-num {
+      background-color: var(--brand-green);
+      color: #ffffff;
+    }
+    .yr-step-pill.done {
+      background-color: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #065f46;
+      cursor: pointer;
+    }
+    .yr-step-pill.done:hover {
+      background-color: #d1fae5;
+    }
+    .yr-step-pill.done .yr-step-num {
+      background-color: #16a34a;
+      color: #ffffff;
+    }
+    .yr-step-arrow {
+      color: #94a3b8;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .yr-step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--brand-green);
+      background-color: var(--brand-green-bg);
+      border: 1px solid var(--brand-green-border);
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-bottom: 5px;
+    }
+    .yr-popout-dialog {
+      max-width: 1180px;
+      width: 96vw;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
     }
     .yr-grid-input:focus {
       outline: none;
@@ -669,19 +759,29 @@
     <div class="workspace-container">
 
       <!-- ===================================================================
-           SECTION 1: YIELD RECORDING PROCEDURES (Quick Action Launcher)
+           SECTION 1: YIELD RECORDING PROCEDURES (Guided Step-by-Step Launcher)
            =================================================================== -->
       <div class="yr-card">
         <div class="yr-card-header">
           <div>
             <h2 style="font-size: 1.12rem; font-weight: 700; color: var(--text);">YIELD RECORDING PROCEDURES</h2>
             <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">
-              Select a procedure below to start rapid keyboard data entry, edit monthly harvesting rounds, or export Excel / CSV reports.
+              Choose an action below — a guided step-by-step pop-out will walk you through selecting the trial, recording period, and keyboard data entry.
             </p>
           </div>
           <span class="badge-tag" style="background-color: var(--brand-green-bg); color: var(--brand-green); border: 1px solid var(--brand-green-border);">
-            Harvesting System · Keyboard Entry Ready
+            Step-by-Step Guided Pop-Out · Keyboard Entry Ready
           </span>
+        </div>
+
+        <!-- Subtle 3-Step Guide Banner -->
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background-color: #f8fafc; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px 14px; font-size: 0.77rem; color: var(--text-muted);">
+          <strong style="color: var(--brand-green);">How it works:</strong>
+          <span><strong style="color: var(--text);">1.</strong> Click <em>New Round Harvesting Data Entry</em> or <em>Edit Recorded Yield Data</em></span>
+          <span style="color: #94a3b8;">→</span>
+          <span><strong style="color: var(--text);">2.</strong> Pick Trial Code &amp; 12-Month Period in Step 1 pop-out</span>
+          <span style="color: #94a3b8;">→</span>
+          <span><strong style="color: var(--text);">3.</strong> Enter/Edit with Keyboard + <span class="yr-kbd">Enter</span> &amp; Save</span>
         </div>
 
         <!-- 3 Functional Groupboxes -->
@@ -793,35 +893,36 @@
       </div>
 
       <!-- ===================================================================
-           SECTION 2: INTERACTIVE YIELD RECORDING WORKSPACE (DATA ENTRY FIRST)
-           Tab 1: Data Entry On Yield Recording (Screenshot 1)
-           Tab 2: Editing Recorded Yield — 12-Month × 3-Round Matrix (Screenshot 2)
+           SECTION 2 (UNDER DATA ENTRY): OUTPUT TABLES, SUMMARY & ANALYTICS
+           Matches reference sheets yield-recording-entry.HEIC & yield-recording-output.HEIC
            =================================================================== -->
-      <section class="yr-card" id="yr-data-entry-section" aria-label="Yield Recording Data Entry Dashboard">
+      <section class="yr-card" id="yr-output-analytics-section" aria-label="Yield Recording Output and Analytics">
         <div class="yr-card-header">
           <div>
-            <h2 style="font-size: 1.08rem; font-weight: 700; color: var(--text);" id="yr-workspace-title">Data Entry On Yield Recording</h2>
+            <h2 style="font-size: 1.08rem; font-weight: 700; color: var(--text);">Yield Recording Output &amp; FFB Analytics</h2>
             <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">
-              Type values directly with your keyboard and press <span class="yr-kbd">Enter</span> to move across cells and auto-advance rows.
+              Live palm-level MPOB calculations (ABWT, ABNO, BWT kg/P, FFB t/ha), 12-month P1/P2 output matrix, and plot yield charts.
             </p>
           </div>
-          <div class="yr-mode-tabs" role="tablist" aria-label="Yield Workspace Mode">
-            <button type="button" class="yr-mode-tab active" id="tab-btn-rapid-entry" data-yr-mode="entry" role="tab" aria-selected="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-              Data Entry On Yield Recording
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+            <button type="button" class="btn btn-secondary" id="btn-quick-open-edit-popout" style="font-size: 0.78rem; padding: 6px 12px;">
+              ✎ Edit Yield Data (Pop-Out)
             </button>
-            <button type="button" class="yr-mode-tab" id="tab-btn-edit-matrix" data-yr-mode="edit" role="tab" aria-selected="false">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
-              Editing Recorded Yield (12 Months × 3 Rounds)
+            <button type="button" class="btn btn-primary" id="btn-quick-export-xlsx" style="font-size: 0.78rem; padding: 6px 12px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 13px; height: 13px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export Excel (.xlsx)
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-quick-export-csv" style="font-size: 0.78rem; padding: 6px 12px;">
+              Export CSV (.csv)
             </button>
           </div>
         </div>
 
-        <!-- Trial Code + Recording Period + Density Bar -->
+        <!-- Active Period & Density Bar -->
         <div class="yr-meta-strip">
           <div class="yr-meta-group">
             <div>
-              <span style="color: var(--text-muted); font-size: 0.78rem;">Trial Code:</span>
+              <span style="color: var(--text-muted); font-size: 0.78rem;">Active Trial:</span>
               <strong id="ws-trial-code" style="color: var(--brand-green); font-family: var(--font-mono); font-size: 0.92rem; margin-left: 4px;">DTP1</strong>
             </div>
             <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
@@ -836,7 +937,7 @@
                 <input type="number" id="ws-period-end-yr" class="form-control" min="1980" max="2035" value="2024" style="width: 74px;" title="End Year">
               </div>
               <button type="button" class="btn btn-secondary" id="btn-switch-period-dialog" style="font-size: 0.75rem; padding: 4px 10px;" title="Pick Trial &amp; Recording Year">
-                Select Year…
+                Change Period…
               </button>
             </div>
             <div style="display: flex; align-items: center; gap: 6px;">
@@ -845,236 +946,9 @@
               <span style="font-size: 0.74rem; color: var(--text-faint);">palms/ha</span>
             </div>
           </div>
-          <button type="button" class="btn btn-primary" id="btn-start-rapid-entry" style="font-size: 0.8rem; padding: 7px 14px;">
-            ▶ Start Yield Recording Data Entry
+          <button type="button" class="btn btn-primary" id="btn-quick-open-entry-popout" style="font-size: 0.78rem; padding: 6px 13px;">
+            + New Yield Entry (Pop-Out)
           </button>
-        </div>
-
-        <!-- ==================== TAB 1: RAPID DATA ENTRY (Screenshot 1) ==================== -->
-        <div id="yr-panel-entry">
-          <div class="yr-entry-layout">
-
-            <!-- Left Column: Data Entry Options (exact Screenshot 1 structure) -->
-            <div class="yr-options-panel">
-              <div class="yr-options-title">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px; color: var(--brand-green);"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                Data Entry Options
-              </div>
-
-              <!-- Recording Months Box -->
-              <div class="yr-option-box">
-                <div class="yr-option-box-title">Recording Months</div>
-                <div class="yr-radio-row">
-                  <label>
-                    <input type="radio" name="yr-month-mode" value="manual">
-                    <span>1. Month Entered Manually</span>
-                  </label>
-                </div>
-                <div class="yr-radio-row">
-                  <label>
-                    <input type="radio" name="yr-month-mode" value="fixed" checked>
-                    <span>2. Set Harvesting Month</span>
-                  </label>
-                  <select id="yr-fixed-month" class="form-control" style="width: 96px; padding: 3px 6px; height: 28px; font-size: 0.78rem; font-family: var(--font-mono); font-weight: 700;">
-                    <!-- Populated dynamically with the 12 months of the active period -->
-                  </select>
-                </div>
-              </div>
-
-              <!-- Harvesting Round Box -->
-              <div class="yr-option-box">
-                <div class="yr-option-box-title">Harvesting Round</div>
-                <div class="yr-radio-row">
-                  <label>
-                    <input type="radio" name="yr-round-mode" value="manual">
-                    <span>1. Round Entered Manually</span>
-                  </label>
-                </div>
-                <div class="yr-radio-row">
-                  <label>
-                    <input type="radio" name="yr-round-mode" value="fixed" checked>
-                    <span>2. Set Harvesting Round</span>
-                  </label>
-                  <select id="yr-fixed-round" class="form-control" style="width: 72px; padding: 3px 6px; height: 28px; font-size: 0.78rem; font-family: var(--font-mono); font-weight: 700; text-align: center;">
-                    <option value="1" selected>1 (P1)</option>
-                    <option value="2">2 (P2)</option>
-                    <option value="3">3 (P3)</option>
-                  </select>
-                </div>
-              </div>
-
-              <!-- Keyboard Speed Entry Guide -->
-              <div class="yr-kbd-hint">
-                <strong>Classic Keyboard Entry:</strong><br>
-                • Press <span class="yr-kbd">Enter</span> to advance cell-by-cell (`Plot → Palm → Bunch Wt → Bunch No`)<br>
-                • Press <span class="yr-kbd">Enter</span> on `Bunch No` to jump to the next row automatically<br>
-                • Use <span class="yr-kbd">↑</span> <span class="yr-kbd">↓</span> <span class="yr-kbd">←</span> <span class="yr-kbd">→</span> or <span class="yr-kbd">Tab</span> to navigate freely
-              </div>
-            </div>
-
-            <!-- Right Column: Rapid Entry Grid -->
-            <div style="display: flex; flex-direction: column; gap: 12px;">
-              <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-                <div style="font-size: 0.82rem; font-weight: 700; color: var(--text);">
-                  Rapid Entry Sheet — <span id="yr-entry-context-badge" style="color: var(--brand-green); font-family: var(--font-mono);">Month: 4/2023 · Round 1</span>
-                </div>
-                <div style="display: flex; gap: 8px;">
-                  <button type="button" class="btn btn-secondary" id="btn-entry-add-row" style="font-size: 0.76rem; padding: 5px 11px;">+ Add Row</button>
-                  <button type="button" class="btn btn-secondary" id="btn-entry-clear-deleted" style="font-size: 0.76rem; padding: 5px 11px;">Remove Checked (Del)</button>
-                </div>
-              </div>
-
-              <div class="grid-table-wrap" style="max-height: 370px;">
-                <table class="grid-table" id="table-rapid-entry">
-                  <thead id="thead-rapid-entry">
-                    <!-- Dynamic columns depending on manual/fixed Month & Round -->
-                  </thead>
-                  <tbody id="tbody-rapid-entry">
-                    <!-- Populated dynamically -->
-                  </tbody>
-                </table>
-              </div>
-
-              <!-- Save Data ? [Yes] [No] bar (matching Screenshot 1) -->
-              <div class="yr-save-bar">
-                <div style="display: flex; gap: 18px; font-size: 0.8rem; color: var(--text-muted); flex-wrap: wrap;">
-                  <span>Rows: <strong id="entry-live-rows" style="color: var(--text); font-family: var(--font-mono);">0</strong></span>
-                  <span>Total Bunch Wt: <strong id="entry-live-wt" style="color: var(--brand-green); font-family: var(--font-mono);">0.0 kg</strong></span>
-                  <span>Total Bunches: <strong id="entry-live-nob" style="color: var(--text); font-family: var(--font-mono);">0</strong></span>
-                </div>
-                <div class="yr-save-prompt">
-                  <span>Save Data ?</span>
-                  <button type="button" class="btn btn-primary" id="btn-entry-save-yes" style="padding: 6px 14px; font-size: 0.8rem;">
-                    ✓ Yes
-                  </button>
-                  <button type="button" class="btn btn-secondary" id="btn-entry-save-no" style="padding: 6px 14px; font-size: 0.8rem; color: #b91c1c;">
-                    ✗ No
-                  </button>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- ==================== TAB 2: EDITING RECORDED YIELD (Screenshot 2) ==================== -->
-        <div id="yr-panel-edit" style="display: none;">
-          <div style="display: flex; flex-direction: column; gap: 14px;">
-
-            <!-- Top Controls: Enable Editing Plot+Palm + 12-Month Selector Grid -->
-            <div style="display: grid; grid-template-columns: minmax(210px, 260px) 1fr; gap: 16px; align-items: center; background-color: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px;">
-              <div style="display: flex; flex-direction: column; gap: 8px;">
-                <label style="display: flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 600; color: var(--text); cursor: pointer;">
-                  <input type="checkbox" id="chk-enable-edit-plot-palm">
-                  <span>Enables Editing Plot + Palm No</span>
-                </label>
-                <div style="background-color: #ffffff; border: 1px solid var(--border); border-radius: 5px; padding: 7px 10px; font-size: 0.78rem;">
-                  <span style="color: var(--text-muted); display: block; font-size: 0.7rem;">Recorded Yield Parameters For Month:</span>
-                  <strong id="edit-active-month-label" style="color: var(--brand-green); font-family: var(--font-mono); font-size: 0.94rem;">4/2023 (Apr 2023)</strong>
-                </div>
-              </div>
-
-              <div class="yr-month-selector-wrap">
-                <div style="font-size: 0.74rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em;">
-                  Select Month For Editing <span style="font-weight: 400; text-transform: none;">(green dot = has recorded data)</span>
-                </div>
-                <div class="yr-month-grid" id="yr-edit-month-grid">
-                  <!-- 12 clickable month buttons rendered dynamically -->
-                </div>
-              </div>
-            </div>
-
-            <!-- Main Matrix Body: Left Select Plot No + Right 3-Round Table -->
-            <div class="yr-edit-matrix-layout">
-              <div class="yr-plot-jump-col">
-                <div class="yr-plot-jump-title">Select Plot No</div>
-                <div class="yr-plot-jump-list" id="yr-plot-jump-list">
-                  <!-- Populated dynamically: All, 1, 2, 3... -->
-                </div>
-              </div>
-
-              <div style="display: flex; flex-direction: column; gap: 10px; min-width: 0;">
-                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-                  <span style="font-size: 0.78rem; color: var(--text-muted);">
-                    Press <span class="yr-kbd">Enter</span> to move across <strong>Round 1 → Round 2 → Round 3</strong> and jump to the next palm. Click <strong>MP</strong> to mark a missing palm.
-                  </span>
-                  <button type="button" class="btn btn-secondary" id="btn-edit-add-palm" style="font-size: 0.76rem; padding: 4px 10px;">
-                    + Add Palm Row
-                  </button>
-                </div>
-
-                <div class="grid-table-wrap" style="max-height: 380px;">
-                  <table class="grid-table" id="table-edit-matrix">
-                    <thead>
-                      <tr>
-                        <th rowspan="2" style="width: 46px; text-align: center;">Rec</th>
-                        <th rowspan="2" style="width: 58px; text-align: center;">Plot</th>
-                        <th rowspan="2" style="width: 62px; text-align: center;">Palm</th>
-                        <th rowspan="2" style="width: 44px; text-align: center;" title="Missing Palm">MP</th>
-                        <th colspan="2" class="yr-round-group-head">Round 1 (P1)</th>
-                        <th colspan="2" class="yr-round-group-head">Round 2 (P2)</th>
-                        <th colspan="2" class="yr-round-group-head">Round 3 (P3)</th>
-                      </tr>
-                      <tr>
-                        <th class="yr-round-start-cell" style="text-align: right; min-width: 82px;">Bunch Wt</th>
-                        <th style="text-align: right; min-width: 72px;">Bunch No</th>
-                        <th class="yr-round-start-cell" style="text-align: right; min-width: 82px;">Bunch Wt</th>
-                        <th style="text-align: right; min-width: 72px;">Bunch No</th>
-                        <th class="yr-round-start-cell" style="text-align: right; min-width: 82px;">Bunch Wt</th>
-                        <th style="text-align: right; min-width: 72px;">Bunch No</th>
-                      </tr>
-                    </thead>
-                    <tbody id="tbody-edit-matrix">
-                      <!-- Populated dynamically -->
-                    </tbody>
-                  </table>
-                </div>
-
-                <!-- Save Data ? [Yes] [No] bar (matching Screenshot 2) -->
-                <div class="yr-save-bar">
-                  <div style="display: flex; gap: 18px; font-size: 0.8rem; color: var(--text-muted); flex-wrap: wrap;">
-                    <span>Palms Shown: <strong id="edit-live-palms" style="color: var(--text); font-family: var(--font-mono);">0</strong></span>
-                    <span>Month Total Wt: <strong id="edit-live-wt" style="color: var(--brand-green); font-family: var(--font-mono);">0.0 kg</strong></span>
-                    <span>Month Total Bunches: <strong id="edit-live-nob" style="color: var(--text); font-family: var(--font-mono);">0</strong></span>
-                  </div>
-                  <div class="yr-save-prompt">
-                    <span>Save Data ?</span>
-                    <button type="button" class="btn btn-primary" id="btn-edit-save-yes" style="padding: 6px 14px; font-size: 0.8rem;">
-                      ✓ Yes
-                    </button>
-                    <button type="button" class="btn btn-secondary" id="btn-edit-save-no" style="padding: 6px 14px; font-size: 0.8rem; color: #b91c1c;">
-                      ✗ No
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================================
-           SECTION 3 (UNDER DATA ENTRY): OUTPUT TABLES, SUMMARY & ANALYTICS
-           Matches reference sheets yield-recording-entry.HEIC & yield-recording-output.HEIC
-           =================================================================== -->
-      <section class="yr-card" id="yr-output-analytics-section" aria-label="Yield Recording Output and Analytics">
-        <div class="yr-card-header">
-          <div>
-            <h2 style="font-size: 1.08rem; font-weight: 700; color: var(--text);">Yield Recording Output &amp; FFB Analytics</h2>
-            <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">
-              Live palm-level MPOB calculations (ABWT, ABNO, BWT kg/P, FFB t/ha), 12-month P1/P2 output matrix, and plot yield charts.
-            </p>
-          </div>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-            <button type="button" class="btn btn-primary" id="btn-quick-export-xlsx" style="font-size: 0.78rem; padding: 6px 12px;">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 13px; height: 13px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Export Excel (.xlsx)
-            </button>
-            <button type="button" class="btn btn-secondary" id="btn-quick-export-csv" style="font-size: 0.78rem; padding: 6px 12px;">
-              Export CSV (.csv)
-            </button>
-          </div>
         </div>
 
         <!-- Sub-view Selector Tabs -->
@@ -1134,12 +1008,8 @@
                   <th style="text-align: right; background-color: #ecfdf5; color: var(--brand-green);">FFB (t/ha)</th>
                 </tr>
               </thead>
-              <tbody id="tbody-output-summary">
-                <!-- Populated dynamically -->
-              </tbody>
-              <tfoot id="tfoot-output-summary">
-                <!-- Populated dynamically -->
-              </tfoot>
+              <tbody id="tbody-output-summary"></tbody>
+              <tfoot id="tfoot-output-summary"></tfoot>
             </table>
           </div>
         </div>
@@ -1164,12 +1034,8 @@
 
           <div class="grid-table-wrap" style="max-height: 440px; overflow-x: auto;">
             <table class="grid-table yr-matrix-table" id="table-output-matrix">
-              <thead id="thead-output-matrix">
-                <!-- Dynamic 12-month P1/P2 headers -->
-              </thead>
-              <tbody id="tbody-output-matrix">
-                <!-- Dynamic palm rows -->
-              </tbody>
+              <thead id="thead-output-matrix"></thead>
+              <tbody id="tbody-output-matrix"></tbody>
             </table>
           </div>
         </div>
@@ -1199,83 +1065,362 @@
 </div>
 
 <!-- =========================================================================
-     MODAL 1: Yield Recording Selection Dialog (Screenshots 3 & 5)
+     POP-OUT STEP 1: Choose Trial & Recording Period (Screenshots 3 & 5)
      ========================================================================= -->
 <div class="modal-overlay" id="modal-yield-selection" role="dialog" aria-modal="true" aria-hidden="true">
-  <div class="modal-dialog" style="max-width: 720px;">
+  <div class="modal-dialog" style="max-width: 760px;">
     <div class="modal-header-bar">
       <div class="modal-title-text">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg>
-        <span id="yield-selection-title">Yield Recording Data Entry — Select Trial &amp; Year</span>
+        <span id="yield-selection-title">Step 1: Choose Trial &amp; Recording Period</span>
       </div>
       <button type="button" class="modal-close-icon" aria-label="Close dialog">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
 
+    <!-- Step Progress Bar -->
+    <div class="yr-stepper">
+      <div class="yr-step-pill active"><span class="yr-step-num">1</span> Choose Trial &amp; Period</div>
+      <span class="yr-step-arrow">→</span>
+      <div class="yr-step-pill"><span class="yr-step-num">2</span> <span id="step1-next-pill-label">Enter / Edit Yield Data</span></div>
+      <span class="yr-step-arrow">→</span>
+      <div class="yr-step-pill"><span class="yr-step-num">3</span> Save &amp; Review</div>
+    </div>
+
     <div class="modal-body-scroll">
       <div style="display: grid; grid-template-columns: 3fr 2fr; gap: 16px;">
-        <!-- Left: Select Trial Code -->
+        <!-- Step 1A: Select Trial Code -->
         <div style="border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px; background-color: var(--bg-subtle);">
-          <span style="font-size: 0.82rem; font-weight: 700; color: var(--text); display: block; margin-bottom: 8px;">Select Trial Code</span>
-          <div class="grid-table-wrap" style="max-height: 220px;">
+          <div class="yr-step-badge">Step 1A · Select Trial</div>
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+            <span style="font-size: 0.82rem; font-weight: 700; color: var(--text);">Choose Trial Code</span>
+            <span id="sel-chosen-trial-pill" style="font-size: 0.74rem; font-family: var(--font-mono); font-weight: 700; color: var(--brand-green);">Selected: DTP1</span>
+          </div>
+          <div class="grid-table-wrap" style="max-height: 210px;">
             <table class="grid-table">
               <thead>
                 <tr><th>Trial</th><th>Estate</th></tr>
               </thead>
-              <tbody id="selection-trials-tbody">
-                <!-- Populated dynamically -->
-              </tbody>
+              <tbody id="selection-trials-tbody"></tbody>
             </table>
           </div>
         </div>
 
-        <!-- Right: Select Recording Year -->
+        <!-- Step 1B: Select Existing Recording Year -->
         <div style="border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px; background-color: var(--bg-subtle);">
-          <span style="font-size: 0.82rem; font-weight: 700; color: var(--text); display: block; margin-bottom: 8px;">Select Year (Recording Year)</span>
-          <div class="grid-table-wrap" style="max-height: 220px;">
+          <div class="yr-step-badge">Step 1B · Select Year</div>
+          <span style="font-size: 0.82rem; font-weight: 700; color: var(--text); display: block; margin-bottom: 8px;">Saved Recording Years</span>
+          <div class="grid-table-wrap" style="max-height: 210px;">
             <table class="grid-table">
               <thead>
                 <tr><th>Recording Period</th></tr>
               </thead>
-              <tbody id="selection-years-tbody">
-                <!-- Populated dynamically -->
-              </tbody>
+              <tbody id="selection-years-tbody"></tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- Enter Recording Period: [ MM ] / [ YYYY ] — [ MM ] / [ YYYY ] -->
+      <!-- Step 1C: Enter or Confirm Recording Period + Density -->
       <div style="background-color: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 18px;">
-        <span style="font-size: 0.84rem; font-weight: 700; color: var(--text); display: block; margin-bottom: 8px; text-align: center;">Enter Recording Period</span>
-        <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
-          <input type="number" id="sel-period-start-mn" class="form-control" min="1" max="12" value="4" style="width: 72px; padding: 6px 6px; text-align: center;">
-          <span style="font-weight: 700; color: var(--text-muted);">/</span>
-          <input type="number" id="sel-period-start-yr" class="form-control" min="1980" max="2035" value="2023" style="width: 96px; padding: 6px 6px; text-align: center;">
-          <span style="font-weight: 700; color: var(--text-muted); margin: 0 4px;">—</span>
-          <input type="number" id="sel-period-end-mn" class="form-control" min="1" max="12" value="3" style="width: 72px; padding: 6px 6px; text-align: center;">
-          <span style="font-weight: 700; color: var(--text-muted);">/</span>
-          <input type="number" id="sel-period-end-yr" class="form-control" min="1980" max="2035" value="2024" style="width: 96px; padding: 6px 6px; text-align: center;">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+          <div class="yr-step-badge" style="margin-bottom: 0;">Step 1C · Confirm 12-Month Period &amp; Density</div>
+          <span style="font-size: 0.74rem; color: var(--text-muted);">End Month auto-updates to complete a 12-month cycle</span>
         </div>
-        <p style="font-size: 0.76rem; color: var(--text-faint); text-align: center; margin-top: 6px;">
-          Annual harvesting cycle spans 12 calendar months (e.g. 04/2023 — 03/2024). End month updates automatically when start month changes.
-        </p>
+        <div style="display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;">
+          <input type="number" id="sel-period-start-mn" class="form-control" min="1" max="12" value="4" style="width: 68px; padding: 6px; text-align: center;">
+          <span style="font-weight: 700; color: var(--text-muted);">/</span>
+          <input type="number" id="sel-period-start-yr" class="form-control" min="1980" max="2035" value="2023" style="width: 90px; padding: 6px; text-align: center;">
+          <span style="font-weight: 700; color: var(--text-muted); margin: 0 4px;">—</span>
+          <input type="number" id="sel-period-end-mn" class="form-control" min="1" max="12" value="3" style="width: 68px; padding: 6px; text-align: center;">
+          <span style="font-weight: 700; color: var(--text-muted);">/</span>
+          <input type="number" id="sel-period-end-yr" class="form-control" min="1980" max="2035" value="2024" style="width: 90px; padding: 6px; text-align: center;">
+          <span style="width: 1px; height: 24px; background: var(--border); margin: 0 6px;"></span>
+          <label for="sel-density-pha" style="font-size: 0.78rem; font-weight: 600; color: var(--text-muted);">Density (Pha):</label>
+          <input type="number" id="sel-density-pha" class="form-control" min="80" max="250" value="138" style="width: 78px; padding: 6px; text-align: center; font-family: var(--font-mono); font-weight: 700;">
+        </div>
       </div>
     </div>
 
     <div class="modal-footer-bar">
-      <button type="button" class="btn btn-secondary btn-modal-cancel">Return To Main Menu</button>
+      <button type="button" class="btn btn-secondary btn-modal-cancel">Cancel</button>
       <button type="button" class="btn btn-primary" id="btn-confirm-yield-selection">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;"><polyline points="20 6 9 17 4 12"/></svg>
-        <span id="btn-confirm-yield-selection-label">Start Data Entry</span>
+        <span id="btn-confirm-yield-selection-label">Next: Start Data Entry →</span>
       </button>
     </div>
   </div>
 </div>
 
 <!-- =========================================================================
-     MODAL 2: Calculate Annual FFB Yield (Exact MPOB Formulas)
+     POP-OUT STEP 2A: Data Entry On Yield Recording (Screenshot 1 Pop-Out!)
+     ========================================================================= -->
+<div class="modal-overlay" id="modal-yield-rapid-entry" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-dialog yr-popout-dialog" style="max-width: 1120px;">
+    <div class="modal-header-bar">
+      <div class="modal-title-text">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        <span>Data Entry On Yield Recording</span>
+        <span class="badge-tag" id="entry-modal-trial-badge" style="background-color: var(--brand-green-bg); color: var(--brand-green); border: 1px solid var(--brand-green-border); font-size: 0.74rem; padding: 2px 9px;">DTP1 · 04/2023 — 03/2024</span>
+      </div>
+      <button type="button" class="modal-close-icon" aria-label="Close dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- Step Progress Bar -->
+    <div class="yr-stepper" style="justify-content: space-between;">
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <button type="button" class="yr-step-pill done" id="btn-entry-back-step1" title="Go back to change Trial or Period">
+          <span class="yr-step-num">✓</span>
+          <span id="entry-step1-summary">1. Trial &amp; Period</span>
+        </button>
+        <span class="yr-step-arrow">→</span>
+        <div class="yr-step-pill active"><span class="yr-step-num">2</span> Enter Harvest Data (Keyboard + Enter)</div>
+        <span class="yr-step-arrow">→</span>
+        <div class="yr-step-pill"><span class="yr-step-num">3</span> Save Data</div>
+      </div>
+      <button type="button" class="btn btn-secondary" id="btn-switch-to-edit-popout" style="font-size: 0.74rem; padding: 4px 10px;">
+        Switch to 12-Month Edit Matrix →
+      </button>
+    </div>
+
+    <div class="modal-body-scroll">
+      <div class="yr-entry-layout">
+        <!-- Left Column: Step 2A Data Entry Options -->
+        <div class="yr-options-panel">
+          <div class="yr-step-badge" style="margin-bottom: 0;">Step 2A · Set Month &amp; Round</div>
+          <div class="yr-options-title" style="padding-top: 2px;">Data Entry Options</div>
+
+          <div class="yr-option-box">
+            <div class="yr-option-box-title">Recording Months</div>
+            <div class="yr-radio-row">
+              <label>
+                <input type="radio" name="yr-month-mode" value="manual">
+                <span>1. Month Entered Manually</span>
+              </label>
+            </div>
+            <div class="yr-radio-row">
+              <label>
+                <input type="radio" name="yr-month-mode" value="fixed" checked>
+                <span>2. Set Harvesting Month</span>
+              </label>
+              <select id="yr-fixed-month" class="form-control" style="width: 96px; padding: 3px 6px; height: 28px; font-size: 0.78rem; font-family: var(--font-mono); font-weight: 700;"></select>
+            </div>
+          </div>
+
+          <div class="yr-option-box">
+            <div class="yr-option-box-title">Harvesting Round</div>
+            <div class="yr-radio-row">
+              <label>
+                <input type="radio" name="yr-round-mode" value="manual">
+                <span>1. Round Entered Manually</span>
+              </label>
+            </div>
+            <div class="yr-radio-row">
+              <label>
+                <input type="radio" name="yr-round-mode" value="fixed" checked>
+                <span>2. Set Harvesting Round</span>
+              </label>
+              <select id="yr-fixed-round" class="form-control" style="width: 72px; padding: 3px 6px; height: 28px; font-size: 0.78rem; font-family: var(--font-mono); font-weight: 700; text-align: center;">
+                <option value="1" selected>1 (P1)</option>
+                <option value="2">2 (P2)</option>
+                <option value="3">3 (P3)</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary" id="btn-start-rapid-entry" style="width: 100%; justify-content: center; font-size: 0.8rem;">
+            ▶ Start Yield Recording Data Entry
+          </button>
+
+          <div class="yr-kbd-hint">
+            <strong>Keyboard + Enter Guide:</strong><br>
+            • Type number &amp; press <span class="yr-kbd">Enter</span> to jump right (`Plot → Palm → Bunch Wt → Bunch No`)<br>
+            • Press <span class="yr-kbd">Enter</span> on `Bunch No` to auto-add the next row<br>
+            • Arrows <span class="yr-kbd">↑</span> <span class="yr-kbd">↓</span> <span class="yr-kbd">←</span> <span class="yr-kbd">→</span> move freely
+          </div>
+        </div>
+
+        <!-- Right Column: Step 2B Rapid Entry Grid -->
+        <div style="display: flex; flex-direction: column; gap: 10px; min-width: 0;">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+            <div>
+              <div class="yr-step-badge" style="margin-bottom: 2px;">Step 2B · Type Harvest Weights &amp; Bunches</div>
+              <div style="font-size: 0.82rem; font-weight: 700; color: var(--text);">
+                Active Target: <span id="yr-entry-context-badge" style="color: var(--brand-green); font-family: var(--font-mono);">Month: 4/2023 · Round 1</span>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button type="button" class="btn btn-secondary" id="btn-entry-add-row" style="font-size: 0.76rem; padding: 5px 11px;">+ Add Row</button>
+              <button type="button" class="btn btn-secondary" id="btn-entry-clear-deleted" style="font-size: 0.76rem; padding: 5px 11px;">Remove Checked (Del)</button>
+            </div>
+          </div>
+
+          <div class="grid-table-wrap" style="max-height: 410px;">
+            <table class="grid-table" id="table-rapid-entry">
+              <thead id="thead-rapid-entry"></thead>
+              <tbody id="tbody-rapid-entry"></tbody>
+            </table>
+          </div>
+
+          <div style="display: flex; gap: 18px; font-size: 0.8rem; color: var(--text-muted); flex-wrap: wrap; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 6px; padding: 8px 14px;">
+            <span>Rows With Data: <strong id="entry-live-rows" style="color: var(--text); font-family: var(--font-mono);">0</strong></span>
+            <span>Total Bunch Wt: <strong id="entry-live-wt" style="color: var(--brand-green); font-family: var(--font-mono);">0.0 kg</strong></span>
+            <span>Total Bunches: <strong id="entry-live-nob" style="color: var(--text); font-family: var(--font-mono);">0</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer-bar" style="justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+      <button type="button" class="btn btn-secondary" id="btn-entry-footer-back">← Back to Step 1</button>
+      <div class="yr-save-prompt">
+        <span>Step 3 · Save Data ?</span>
+        <button type="button" class="btn btn-primary" id="btn-entry-save-yes" style="padding: 6px 14px; font-size: 0.8rem;">
+          ✓ Yes — Save &amp; Close
+        </button>
+        <button type="button" class="btn btn-secondary" id="btn-entry-save-keep" style="padding: 6px 12px; font-size: 0.8rem;">
+          ✓ Save &amp; Enter Next Round
+        </button>
+        <button type="button" class="btn btn-secondary" id="btn-entry-save-no" style="padding: 6px 12px; font-size: 0.8rem; color: #b91c1c;">
+          ✗ No
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================================
+     POP-OUT STEP 2B: Editing Recorded Yield (Screenshot 2 Pop-Out!)
+     ========================================================================= -->
+<div class="modal-overlay" id="modal-yield-edit-matrix" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-dialog yr-popout-dialog">
+    <div class="modal-header-bar">
+      <div class="modal-title-text">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        <span>Editing Recorded Yield</span>
+        <span class="badge-tag" id="edit-modal-trial-badge" style="background-color: var(--brand-green-bg); color: var(--brand-green); border: 1px solid var(--brand-green-border); font-size: 0.74rem; padding: 2px 9px;">DTP1 · 04/2023 — 03/2024</span>
+      </div>
+      <button type="button" class="modal-close-icon" aria-label="Close dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- Step Progress Bar -->
+    <div class="yr-stepper" style="justify-content: space-between;">
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <button type="button" class="yr-step-pill done" id="btn-edit-back-step1" title="Go back to change Trial or Period">
+          <span class="yr-step-num">✓</span>
+          <span id="edit-step1-summary">1. Trial &amp; Period</span>
+        </button>
+        <span class="yr-step-arrow">→</span>
+        <div class="yr-step-pill active"><span class="yr-step-num">2</span> Pick Month &amp; Edit Rounds (1, 2, 3)</div>
+        <span class="yr-step-arrow">→</span>
+        <div class="yr-step-pill"><span class="yr-step-num">3</span> Save Data</div>
+      </div>
+      <button type="button" class="btn btn-secondary" id="btn-switch-to-entry-popout" style="font-size: 0.74rem; padding: 4px 10px;">
+        + Switch to Rapid Entry Sheet
+      </button>
+    </div>
+
+    <div class="modal-body-scroll">
+      <!-- Step 2A: Select Month For Editing (12-Month 2x6 Grid) -->
+      <div style="display: grid; grid-template-columns: minmax(215px, 265px) 1fr; gap: 16px; align-items: center; background-color: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px;">
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 600; color: var(--text); cursor: pointer;">
+            <input type="checkbox" id="chk-enable-edit-plot-palm">
+            <span>Enables Editing Plot + Palm No</span>
+          </label>
+          <div style="background-color: #ffffff; border: 1px solid var(--border); border-radius: 5px; padding: 7px 10px; font-size: 0.78rem;">
+            <span style="color: var(--text-muted); display: block; font-size: 0.7rem;">Recorded Yield Parameters For Month:</span>
+            <strong id="edit-active-month-label" style="color: var(--brand-green); font-family: var(--font-mono); font-size: 0.94rem;">4/2023 (Apr 2023)</strong>
+          </div>
+        </div>
+
+        <div class="yr-month-selector-wrap">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+            <div class="yr-step-badge" style="margin-bottom: 0;">Step 2A · Select Month For Editing</div>
+            <span style="font-size: 0.72rem; color: var(--text-muted);">Green dot = month has recorded harvests</span>
+          </div>
+          <div class="yr-month-grid" id="yr-edit-month-grid"></div>
+        </div>
+      </div>
+
+      <!-- Step 2B: Select Plot No + Round 1 / Round 2 / Round 3 Matrix -->
+      <div class="yr-edit-matrix-layout">
+        <div class="yr-plot-jump-col">
+          <div class="yr-plot-jump-title">Select Plot No</div>
+          <div class="yr-plot-jump-list" id="yr-plot-jump-list"></div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px; min-width: 0;">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <div class="yr-step-badge" style="margin-bottom: 0;">Step 2B · Edit Rounds 1–3</div>
+              <span style="font-size: 0.78rem; color: var(--text-muted);">
+                Press <span class="yr-kbd">Enter</span> across <strong>Round 1 → Round 2 → Round 3</strong> &amp; auto-jump to next palm. Click <strong>MP</strong> for missing palm.
+              </span>
+            </div>
+            <button type="button" class="btn btn-secondary" id="btn-edit-add-palm" style="font-size: 0.76rem; padding: 4px 10px;">
+              + Add Palm Row
+            </button>
+          </div>
+
+          <div class="grid-table-wrap" style="max-height: 390px;">
+            <table class="grid-table" id="table-edit-matrix">
+              <thead>
+                <tr>
+                  <th rowspan="2" style="width: 44px; text-align: center;">Rec</th>
+                  <th rowspan="2" style="width: 56px; text-align: center;">Plot</th>
+                  <th rowspan="2" style="width: 60px; text-align: center;">Palm</th>
+                  <th rowspan="2" style="width: 44px; text-align: center;" title="Missing Palm">MP</th>
+                  <th colspan="2" class="yr-round-group-head">Round 1 (P1)</th>
+                  <th colspan="2" class="yr-round-group-head">Round 2 (P2)</th>
+                  <th colspan="2" class="yr-round-group-head">Round 3 (P3)</th>
+                </tr>
+                <tr>
+                  <th class="yr-round-start-cell" style="text-align: right; min-width: 82px;">Bunch Wt</th>
+                  <th style="text-align: right; min-width: 72px;">Bunch No</th>
+                  <th class="yr-round-start-cell" style="text-align: right; min-width: 82px;">Bunch Wt</th>
+                  <th style="text-align: right; min-width: 72px;">Bunch No</th>
+                  <th class="yr-round-start-cell" style="text-align: right; min-width: 82px;">Bunch Wt</th>
+                  <th style="text-align: right; min-width: 72px;">Bunch No</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-edit-matrix"></tbody>
+            </table>
+          </div>
+
+          <div style="display: flex; gap: 18px; font-size: 0.8rem; color: var(--text-muted); flex-wrap: wrap; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 6px; padding: 8px 14px;">
+            <span>Palms Shown: <strong id="edit-live-palms" style="color: var(--text); font-family: var(--font-mono);">0</strong></span>
+            <span>Month Total Wt: <strong id="edit-live-wt" style="color: var(--brand-green); font-family: var(--font-mono);">0.0 kg</strong></span>
+            <span>Month Total Bunches: <strong id="edit-live-nob" style="color: var(--text); font-family: var(--font-mono);">0</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer-bar" style="justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+      <button type="button" class="btn btn-secondary" id="btn-edit-footer-back">← Back to Step 1</button>
+      <div class="yr-save-prompt">
+        <span>Step 3 · Save Data ?</span>
+        <button type="button" class="btn btn-primary" id="btn-edit-save-yes" style="padding: 6px 14px; font-size: 0.8rem;">
+          ✓ Yes — Save Month
+        </button>
+        <button type="button" class="btn btn-primary" id="btn-edit-save-close" style="padding: 6px 14px; font-size: 0.8rem; background-color: #15803d;">
+          ✓ Save &amp; Close
+        </button>
+        <button type="button" class="btn btn-secondary" id="btn-edit-save-no" style="padding: 6px 12px; font-size: 0.8rem; color: #b91c1c;">
+          ✗ No (Revert)
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================================
+     MODAL 3: Calculate Annual FFB Yield (Exact MPOB Formulas)
      ========================================================================= -->
 <div class="modal-overlay" id="modal-yield-calc" role="dialog" aria-modal="true" aria-hidden="true">
   <div class="modal-dialog" style="max-width: 740px;">
@@ -1297,7 +1442,6 @@
         <div><span style="color: var(--text-muted);">Density (Pha):</span> <strong id="calc-density">138 palms/ha</strong></div>
       </div>
 
-      <!-- KPI Computation Grid -->
       <div class="yield-calc-grid">
         <div class="yield-calc-card">
           <span class="yield-calc-val" id="calc-bno-tot">0</span>
@@ -1342,7 +1486,7 @@
 </div>
 
 <!-- =========================================================================
-     MODAL 3: Palm Missing / Vacancy Census (PALM_MISSING)
+     MODAL 4: Palm Missing / Vacancy Census (PALM_MISSING)
      ========================================================================= -->
 <div class="modal-overlay" id="modal-palm-missing" role="dialog" aria-modal="true" aria-hidden="true">
   <div class="modal-dialog" style="max-width: 780px;">
@@ -1380,9 +1524,7 @@
               <th style="width: 90px; text-align: center;">Replaced</th>
             </tr>
           </thead>
-          <tbody id="missing-palms-tbody">
-            <!-- Populated dynamically -->
-          </tbody>
+          <tbody id="missing-palms-tbody"></tbody>
         </table>
       </div>
     </div>
@@ -1397,7 +1539,7 @@
 </div>
 
 <!-- =========================================================================
-     MODAL 4: Print / Preview Yield Summary Report (Matches Reference Printout)
+     MODAL 5: Print / Preview Yield Summary Report (Matches Reference Printout)
      ========================================================================= -->
 <div class="modal-overlay" id="modal-yield-print" role="dialog" aria-modal="true" aria-hidden="true">
   <div class="modal-dialog" style="max-width: 920px;">
@@ -1446,9 +1588,7 @@
               <th style="padding: 6px 8px; border: 1px solid #cbd5e1; text-align: right;">FFB</th>
             </tr>
           </thead>
-          <tbody id="report-palms-tbody">
-            <!-- Populated dynamically -->
-          </tbody>
+          <tbody id="report-palms-tbody"></tbody>
         </table>
 
         <div style="border-top: 2px solid #0f172a; padding-top: 10px; display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; flex-wrap: wrap; gap: 8px;">
@@ -1470,7 +1610,7 @@
 </div>
 
 <!-- =========================================================================
-     MODAL 5: Save Yearly Recorded Yield Into Excel / CSV (Screenshot 4 Style!)
+     MODAL 6: Save Yearly Recorded Yield Into Excel / CSV (Screenshot 4 Style!)
      ========================================================================= -->
 <div class="modal-overlay" id="modal-save-yield-export" role="dialog" aria-modal="true" aria-hidden="true">
   <div class="modal-dialog" style="max-width: 720px;">
@@ -1485,9 +1625,9 @@
     </div>
 
     <div class="modal-body-scroll">
-      <!-- Screenshot 4 two-column selector: Trial Code + Recording Year -->
       <div style="display: grid; grid-template-columns: 3fr 2fr; gap: 16px;">
         <div style="border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px; background-color: var(--bg-subtle);">
+          <div class="yr-step-badge">Step 1 · Select Trial</div>
           <span style="font-size: 0.82rem; font-weight: 700; color: var(--text); display: block; margin-bottom: 8px;">Select Trial Code</span>
           <div class="grid-table-wrap" style="max-height: 180px;">
             <table class="grid-table">
@@ -1497,7 +1637,8 @@
           </div>
         </div>
         <div style="border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px; background-color: var(--bg-subtle);">
-          <span style="font-size: 0.82rem; font-weight: 700; color: var(--text); display: block; margin-bottom: 8px;">Select Year (Recording Year)</span>
+          <div class="yr-step-badge">Step 2 · Select Year</div>
+          <span style="font-size: 0.82rem; font-weight: 700; color: var(--text); display: block; margin-bottom: 8px;">Recording Period</span>
           <div class="grid-table-wrap" style="max-height: 180px;">
             <table class="grid-table">
               <thead><tr><th>Recording Period</th></tr></thead>
@@ -1507,9 +1648,8 @@
         </div>
       </div>
 
-      <!-- Export Sheet Layout Selector (Matches Both Reference Sheets) -->
       <div style="background-color: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; display: flex; flex-direction: column; gap: 10px;">
-        <span style="font-size: 0.82rem; font-weight: 700; color: var(--text);">Select Reference Export Format:</span>
+        <div class="yr-step-badge" style="margin-bottom: 0; width: fit-content;">Step 3 · Choose Reference Export Format</div>
         <label style="display: flex; align-items: flex-start; gap: 9px; font-size: 0.82rem; cursor: pointer;">
           <input type="radio" name="yield-export-layout" value="both" checked style="margin-top: 3px;">
           <div>
@@ -1535,7 +1675,7 @@
     </div>
 
     <div class="modal-footer-bar">
-      <button type="button" class="btn btn-secondary btn-modal-cancel">Return To Main Menu</button>
+      <button type="button" class="btn btn-secondary btn-modal-cancel">Cancel</button>
       <button type="button" class="btn btn-secondary" id="btn-confirm-export-csv">
         Export as CSV (*.csv)
       </button>
@@ -1548,7 +1688,7 @@
 </div>
 
 <!-- =========================================================================
-     MODAL 6: Read Yield Data From BackUp / Excel (Drag & Drop + Yellow Sample)
+     MODAL 7: Read Yield Data From BackUp / Excel (Drag & Drop + Yellow Sample)
      ========================================================================= -->
 <div class="modal-overlay" id="modal-yield-backup" role="dialog" aria-modal="true" aria-hidden="true">
   <div class="modal-dialog" style="max-width: 620px;">
@@ -1601,7 +1741,7 @@
 </div>
 
 <!-- =========================================================================
-     MODAL 7: Delete Yield Recording Confirmation
+     MODAL 8: Delete Yield Recording Confirmation
      ========================================================================= -->
 <div class="modal-overlay" id="modal-yield-delete" role="dialog" aria-modal="true" aria-hidden="true">
   <div class="modal-dialog" style="max-width: 520px;">
@@ -1642,6 +1782,6 @@
 <script src="assets/js/supabase-config.js"></script>
 <script src="assets/js/trial-data.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="assets/js/yield-recording.js?v=20261130a"></script>
+<script src="assets/js/yield-recording.js?v=20261130b"></script>
 </body>
 </html>
